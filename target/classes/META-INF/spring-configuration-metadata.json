@@ -1,0 +1,74 @@
+{
+  "groups": [
+    {
+      "name": "jwt",
+      "type": "com.example.hello.config.JwtProperties",
+      "sourceType": "com.example.hello.config.JwtProperties"
+    },
+    {
+      "name": "oss",
+      "type": "com.example.hello.config.OssProperties",
+      "sourceType": "com.example.hello.config.OssProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "访问令牌过期时间（毫秒），如 86400000 = 24 小时",
+      "sourceType": "com.example.hello.config.JwtProperties",
+      "defaultValue": 86400000
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "HS256 密钥（UTF-8 长度建议不小于 32 字节，见 jjwt 要求）",
+      "sourceType": "com.example.hello.config.JwtProperties",
+      "defaultValue": "ZxyfJwtSigningKeyMustBeAtLeast32BytesLongForHS256!!"
+    },
+    {
+      "name": "oss.access-key",
+      "type": "java.lang.String",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "oss.allowed-content-types",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.example.hello.config.OssProperties"
+    },
+    {
+      "name": "oss.bucket",
+      "type": "java.lang.String",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "oss.max-file-size-bytes",
+      "type": "java.lang.Long",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": 0
+    },
+    {
+      "name": "oss.public-base-url",
+      "type": "java.lang.String",
+      "description": "浏览器可访问的外网基址（不含尾部 \/）",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": "https:\/\/objectstorageapi.hzh.sealos.run"
+    },
+    {
+      "name": "oss.secret-key",
+      "type": "java.lang.String",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": ""
+    },
+    {
+      "name": "oss.upload-endpoint",
+      "type": "java.lang.String",
+      "description": "上传使用的 endpoint（集群内建议用 Internal）",
+      "sourceType": "com.example.hello.config.OssProperties",
+      "defaultValue": "http:\/\/object-storage.objectstorage-system.svc.cluster.local"
+    }
+  ],
+  "hints": []
+}

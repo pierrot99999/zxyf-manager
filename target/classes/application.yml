@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: hello
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+  # Database Configuration
+  datasource:
+    url: jdbc:mysql://test-hm-mysql.ns-ugmktgd7.svc:3306/zxyf?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    username: root
+    password: 9zwkm5wn
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# MyBatis Configuration
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.hello.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# PageHelper Configuration
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# Server Configuration
+server:
+  port: 8080
+
+# Sealos 对象存储（S3 兼容）。上传走内网 endpoint，返回给前端的访问地址用 public-base-url。
+# 生产环境建议用环境变量覆盖 AK/SK。
+oss:
+  upload-endpoint: http://object-storage.objectstorage-system.svc.cluster.local
+  public-base-url: https://objectstorageapi.hzh.sealos.run
+  access-key: ${OSS_ACCESS_KEY:ugmktgd7}
+  secret-key: ${OSS_SECRET_KEY:xv5w7bvm9945qhtl}
+  bucket: ugmktgd7-zxyf
+  max-file-size-bytes: 2097152
+  allowed-content-types:
+    - image/jpeg
+    - image/png
+
+# JWT（HS256 密钥需足够长，建议生产用环境变量）
+jwt:
+  secret: ${JWT_SECRET:ZxyfJwtSigningKeyMustBeAtLeast32BytesLongForHS256!!}
+  expiration-ms: 86400000
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.example.hello: DEBUG
+    com.example.hello.mapper: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

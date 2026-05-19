@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.hello.mapper.ClassMapper">
+
+    <sql id="JoinFrom">
+        FROM `class` c
+        LEFT JOIN emp e ON c.teacher_id = e.id
+    </sql>
+
+    <sql id="SelectVOColumns">
+        c.id,
+        c.name,
+        c.classroom,
+        e.name AS teacherName,
+        c.start_date AS startDate,
+        c.end_date AS endDate,
+        c.status
+    </sql>
+
+    <select id="selectAllVO" resultType="com.example.hello.vo.ClassVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        ORDER BY c.id
+    </select>
+
+    <select id="selectByCondition" resultType="com.example.hello.vo.ClassVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        <where>
+            <if test="name != null and name != ''">
+                AND c.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="teacherName != null and teacherName != ''">
+                AND e.name LIKE CONCAT('%', #{teacherName}, '%')
+            </if>
+            <if test="status != null">
+                AND c.status = #{status}
+            </if>
+        </where>
+        ORDER BY c.id
+    </select>
+
+    <select id="selectVOById" resultType="com.example.hello.vo.ClassVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        WHERE c.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `class` (name, classroom, teacher_id, start_date, end_date, status)
+        VALUES (#{name}, #{classroom}, #{teacherId}, #{startDate}, #{endDate}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE `class`
+        SET name = #{name},
+            classroom = #{classroom},
+            teacher_id = #{teacherId},
+            start_date = #{startDate},
+            end_date = #{endDate},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM `class` WHERE id = #{id}
+    </delete>
+
+    <select id="countByName" resultType="long">
+        SELECT COUNT(*) FROM `class` WHERE name = #{name}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+</mapper>
