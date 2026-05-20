@@ -20,3 +20,9 @@ This project runs on a Debian 12 system with Java 17 and Spring Boot 3.3.2, whic
 DevBox: Code. Build. Deploy. We've Got the Rest.
 
 With DevBox, you can focus entirely on writing great code while we handle the infrastructure, scaling, and deployment. Seamless development from start to production. 
+
+## Introduction to the Chinese version
+
+后端使用
+数据库：
+
