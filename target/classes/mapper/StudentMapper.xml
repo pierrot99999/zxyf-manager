@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.hello.mapper.StudentMapper">
+
+    <sql id="JoinFrom">
+        FROM student s
+        LEFT JOIN `class` c ON s.class_id = c.id
+        LEFT JOIN emp e ON c.teacher_id = e.id
+    </sql>
+
+    <sql id="SelectVOColumns">
+        s.id,
+        s.stu_name AS stuName,
+        s.stu_no AS stuNo,
+        s.gender,
+        s.phone,
+        s.id_card AS idCard,
+        s.education,
+        s.graduate_date AS graduateDate,
+        s.class_id AS classId,
+        c.name AS className,
+        e.name AS teacherName
+    </sql>
+
+    <select id="selectAllVO" resultType="com.example.hello.vo.StudentVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        ORDER BY s.id
+    </select>
+
+    <select id="selectByCondition" resultType="com.example.hello.vo.StudentVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        <where>
+            <if test="stuName != null and stuName != ''">
+                AND s.stu_name LIKE CONCAT('%', #{stuName}, '%')
+            </if>
+            <if test="stuNo != null and stuNo != ''">
+                AND s.stu_no LIKE CONCAT('%', #{stuNo}, '%')
+            </if>
+            <if test="gender != null">
+                AND s.gender = #{gender}
+            </if>
+            <if test="education != null">
+                AND s.education = #{education}
+            </if>
+            <if test="classId != null">
+                AND s.class_id = #{classId}
+            </if>
+            <if test="className != null and className != ''">
+                AND c.name LIKE CONCAT('%', #{className}, '%')
+            </if>
+            <if test="teacherName != null and teacherName != ''">
+                AND e.name LIKE CONCAT('%', #{teacherName}, '%')
+            </if>
+        </where>
+        ORDER BY s.id
+    </select>
+
+    <select id="selectVOById" resultType="com.example.hello.vo.StudentVO">
+        SELECT
+        <include refid="SelectVOColumns"/>
+        <include refid="JoinFrom"/>
+        WHERE s.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO student (stu_name, stu_no, gender, phone, id_card, education, graduate_date, class_id)
+        VALUES (#{stuName}, #{stuNo}, #{gender}, #{phone}, #{idCard}, #{education}, #{graduateDate}, #{classId})
+    </insert>
+
+    <update id="update">
+        UPDATE student
+        SET stu_name = #{stuName},
+            stu_no = #{stuNo},
+            gender = #{gender},
+            phone = #{phone},
+            id_card = #{idCard},
+            education = #{education},
+            graduate_date = #{graduateDate},
+            class_id = #{classId}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM student WHERE id = #{id}
+    </delete>
+
+    <select id="countByStuNo" resultType="long">
+        SELECT COUNT(*) FROM student WHERE stu_no = #{stuNo}
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+</mapper>
